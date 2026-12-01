@@ -38,6 +38,9 @@ jobs:
       # linkedin_posts.json is hand-edited; rebuild the feed so it never ships stale
       - name: Build RSS feed
         run: python3 .github/scripts/news_feed.py
+      # sitemap.xml is hand-edited; stamp <lastmod> from git so it never ships stale
+      - name: Stamp sitemap lastmod
+        run: python3 .github/scripts/sitemap_lastmod.py
       - name: Upload artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa  # v3.0.1
         with:

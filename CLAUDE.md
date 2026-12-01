@@ -34,6 +34,8 @@ Personal website for Lorenz Maierhofer, Senior Director and Global Lead for Deci
 
 Automatically deploys to GitHub Pages on push to `main` branch via `.github/workflows/static.yml`.
 
+`sitemap.xml` is hand-edited, but every `<lastmod>` is restamped from git commit dates on deploy by `.github/scripts/sitemap_lastmod.py` (news pages also count `pg_ai_news.json` / `linkedin_posts.json`). Don't hand-maintain lastmod. New sitemap URLs must map to a real file or the deploy step fails. Use the trailing-slash form for directory pages (e.g. `/offgridmedia/privacy/`); the slashless form 301s.
+
 ## Development
 
 No build step required. Open HTML files directly in browser or use a local server:

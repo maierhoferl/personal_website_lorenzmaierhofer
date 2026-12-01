@@ -140,7 +140,7 @@ def nav(loc, t, root, active):
     if active == "index":
         links = (f'<li><a href="#library" class="nav-link">{e(t["nav_library"])}</a></li>\n'
                  f'                <li><a href="#features" class="nav-link">{e(t["nav_features"])}</a></li>\n'
-                 f'                <li><a href="{home}privacy" class="nav-link">{e(t["nav_privacy"])}</a></li>\n'
+                 f'                <li><a href="{home}privacy/" class="nav-link">{e(t["nav_privacy"])}</a></li>\n'
                  f'                <li><a href="#faq" class="nav-link">{e(t["nav_faq"])}</a></li>')
         sel = lang_select(loc, "")
     else:
@@ -148,9 +148,9 @@ def nav(loc, t, root, active):
         aa = " active" if active == "age" else ""
         links = (f'<li><a href="{home}" class="nav-link">{e(t["nav_overview"])}</a></li>\n'
                  f'                <li><a href="{home}#features" class="nav-link">{e(t["nav_features"])}</a></li>\n'
-                 f'                <li><a href="{home}privacy" class="nav-link{pa}">{e(t["nav_privacy"])}</a></li>\n'
-                 f'                <li><a href="{home}age-rating" class="nav-link{aa}">{e(AGE[loc]["nav"])}</a></li>')
-        sel = lang_select(loc, "privacy" if active == "privacy" else "age-rating")
+                 f'                <li><a href="{home}privacy/" class="nav-link{pa}">{e(t["nav_privacy"])}</a></li>\n'
+                 f'                <li><a href="{home}age-rating/" class="nav-link{aa}">{e(AGE[loc]["nav"])}</a></li>')
+        sel = lang_select(loc, "privacy/" if active == "privacy" else "age-rating/")
     return f'''<nav class="navbar">
         <div class="nav-container">
             <a href="{home}" class="nav-logo">
@@ -187,8 +187,8 @@ def footer(loc, t, root):
                 <span>Offgrid Media<small>{e(t["subtitle"])}</small></span>
             </div>
             <nav class="ogm-footer-links" aria-label="{e(t["footer_nav"])}">
-                <a href="{home}privacy">{e(t["nav_privacy"])}</a>
-                <a href="{home}age-rating">{e(AGE[loc]["nav"])}</a>
+                <a href="{home}privacy/">{e(t["nav_privacy"])}</a>
+                <a href="{home}age-rating/">{e(AGE[loc]["nav"])}</a>
                 <a href="/offgridmedia/llms.txt">llms.txt</a>
                 <a href="{"/de/" if loc == "de" else "/zh/" if loc == "zh" else "/"}">lorenzmaierhofer.com</a>
             </nav>
@@ -207,18 +207,18 @@ def head(loc, t, root, site, page):
         extra = f'<meta name="keywords" content="{e(t["keywords"])}">'
     elif page == "age":
         a = AGE[loc]
-        url = ("https://lorenzmaierhofer.com/offgridmedia/age-rating" if loc == "en"
-               else f"https://lorenzmaierhofer.com/offgridmedia/{loc}/age-rating")
+        url = ("https://lorenzmaierhofer.com/offgridmedia/age-rating/" if loc == "en"
+               else f"https://lorenzmaierhofer.com/offgridmedia/{loc}/age-rating/")
         title, desc = a["title"], a["desc"]
         ogt, ogd = a["title"], a["desc"]
-        suffix = "age-rating"
+        suffix = "age-rating/"
         extra = ""
     else:
-        url = ("https://lorenzmaierhofer.com/offgridmedia/privacy" if loc == "en"
-               else f"https://lorenzmaierhofer.com/offgridmedia/{loc}/privacy")
+        url = ("https://lorenzmaierhofer.com/offgridmedia/privacy/" if loc == "en"
+               else f"https://lorenzmaierhofer.com/offgridmedia/{loc}/privacy/")
         title, desc = t["privacy_title"], t["privacy_desc"]
         ogt, ogd = t["privacy_title"], t["privacy_desc"]
-        suffix = "privacy"
+        suffix = "privacy/"
         extra = ""
     return f'''    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -492,7 +492,7 @@ def build_index(loc):
                 <div class="ogm-privacy-grid">
 {privacy_items}
                 </div>
-                <a class="ogm-link" href="{home}privacy">{e(t["privacy_link"])} &rarr;</a>
+                <a class="ogm-link" href="{home}privacy/">{e(t["privacy_link"])} &rarr;</a>
             </div>
         </section>
 
