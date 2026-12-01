@@ -1392,6 +1392,13 @@ body {
     max-width: 60ch;
 }
 
+/* Reserve a screen of height while feeds load so injected embeds/cards
+   push only off-screen content (CLS). ponytail: one-viewport guess, not per-post sizing */
+.linkedin-embeds:has(> .linkedin-loading),
+.pg-ai-news-list:has(> .linkedin-loading) {
+    min-height: 100vh;
+}
+
 .feed .linkedin-embeds {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;

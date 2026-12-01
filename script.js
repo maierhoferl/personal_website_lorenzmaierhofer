@@ -332,6 +332,7 @@ const loadLinkedInPosts = async () => {
                 wrapper.style.transitionDelay = `${index * 0.15}s`;
 
                 const iframe = document.createElement('iframe');
+                iframe.loading = 'lazy';
                 iframe.src = postUrl;
                 iframe.height = '600';
                 iframe.width = '504';
