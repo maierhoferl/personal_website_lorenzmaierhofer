@@ -22,7 +22,8 @@
     "https://stockanalysis.com/stocks/pg/transcripts/808142-q3-2010/": "2026-11-26: date 2010-04-29 too old",
     "https://stockanalysis.com/stocks/pg/transcripts/808141-q4-2010/": "2026-11-26: date 2010-08-03 too old",
     "https://stockanalysis.com/stocks/pg/transcripts/808140-q1-2011/": "2026-11-26: date 2010-10-27 too old",
-    "https://stockanalysis.com/stocks/pg/transcripts/808139-q2-2011/": "2026-11-26: date 2011-01-27 too old"
+    "https://stockanalysis.com/stocks/pg/transcripts/808139-q2-2011/": "2026-11-26: date 2011-01-27 too old",
+    "https://us.pg.com/blogs/international-day-of-people-with-disabilities/": "2026-12-04: not AI-focused"
   },
   "errors": {
     "pg-blog": 0,
