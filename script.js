@@ -402,7 +402,16 @@ const loadPgAiNews = async () => {
             for (const a of [titleLink, more]) Object.assign(a, { href: item.url, target: '_blank', rel: 'noopener' });
             h3.append(titleLink);
             content.append(meta, h3);
-            item.excerpts.forEach((x) => content.append(el('blockquote', 'pg-ai-news-quote', x)));
+            // optional `highlight`: excerpt lines containing it are emphasised (styling only, text stays verbatim)
+            item.excerpts.forEach((x) => {
+                const q = el('blockquote', 'pg-ai-news-quote');
+                const hot = (line) => item.highlight && line.includes(item.highlight);
+                x.split('\n').forEach((line, i, all) => {
+                    if (i && !hot(line) && !hot(all[i - 1])) q.append('\n'); // block-level highlight breaks the line itself
+                    q.append(hot(line) ? el('strong', 'pg-ai-news-highlight', line) : line);
+                });
+                content.append(q);
+            });
             // optional hand-written comment {en, de, zh}: Lorenz's own words, labelled so it never reads as a quote
             const comment = item.comment && (item.comment[lang.slice(0, 2)] || item.comment.en);
             if (comment) {
