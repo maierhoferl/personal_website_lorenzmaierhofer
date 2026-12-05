@@ -94,6 +94,7 @@ def paragraphs(page_html: str) -> list[str]:
     t = re.sub(r"<(script|style|noscript|svg|head)\b.*?</\1>", " ", t, flags=re.S | re.I)
     t = re.sub(r"\s+", " ", t)  # source line breaks are not paragraph breaks
     t = re.sub(r"</?(p|div|br|li|h[1-6]|tr|td|section|article|blockquote|figcaption)\b[^>]*>", "\n", t, flags=re.I)
+    t = re.sub(r"(?:<[^>]+>)+(?=[,.;:!?)])", "", t)  # "<strong>X</strong>, y" -> "X, y", not "X , y"
     t = html.unescape(re.sub(r"<[^>]+>", " ", t))
     return [p for p in (re.sub(r"\s+", " ", line).strip() for line in t.split("\n")) if p]
 

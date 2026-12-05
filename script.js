@@ -403,9 +403,22 @@ const loadPgAiNews = async () => {
             h3.append(titleLink);
             content.append(meta, h3);
             item.excerpts.forEach((x) => content.append(el('blockquote', 'pg-ai-news-quote', x)));
+            // optional hand-written comment {en, de, zh}: Lorenz's own words, labelled so it never reads as a quote
+            const comment = item.comment && (item.comment[lang.slice(0, 2)] || item.comment.en);
+            if (comment) {
+                const box = el('div', 'pg-ai-news-comment');
+                box.append(el('strong', null, container.dataset.myTake || 'My take'), el('p', null, comment));
+                content.append(box);
+            }
+            content.append(more);
+            if (item.video && /^https:\/\//.test(item.video.url)) {
+                const v = el('a', 'pg-ai-news-more', '▶ ' + (container.dataset.watchVideo || 'Watch the video') + ': ' + item.video.title);
+                Object.assign(v, { href: item.video.url, target: '_blank', rel: 'noopener' });
+                content.append(v);
+            }
             const cite = el('p', 'news-citation');
             cite.append(el('span', null, item.author), el('span', null, item.source));
-            content.append(more, cite);
+            content.append(cite);
             card.append(content);
             container.append(card);
         });

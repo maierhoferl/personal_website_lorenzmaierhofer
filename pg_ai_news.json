@@ -4,14 +4,25 @@
       "date": "2026-12-02",
       "title": "With the Right Technology in Place, We're Changing How P&G Operates",
       "excerpts": [
-        "Today, our AI-powered discovery capabilities have helped reduce that timeline to as little as six months."
+        "Today, our AI-powered discovery capabilities have helped reduce that timeline to as little as six months.",
+        "Having a lot of data isn’t the advantage. Using it well is.\nWe do this through P&G's Consumer-First Intelligence Engine, which brings together two things:",
+        "Our Core Data Lake: One connected source of consumer behavioral information, retail activity and operational data. It gives us a more comprehensive understanding of our business and the consumers we serve.\nOur AI Factory: A centralized platform that helps teams develop, test and scale AI capabilities across P&G, using shared data, reusable technology and built-in security protocols, so they don’t have to start from scratch for every new challenge."
       ],
       "source": "P&G Blog (us.pg.com)",
       "author": "Procter & Gamble",
       "channel": "blog",
       "url": "https://us.pg.com/blogs/investor-day-changing-how-pg-operates/",
-      "added": "auto",
-      "added_on": "2026-12-04"
+      "added": "manual",
+      "added_on": "2026-12-05",
+      "comment": {
+        "en": "Proud to see the AI Factory featured at P&G Investor Day 2026. What makes me proudest is what it unlocks: teams across P&G developing, testing and scaling AI on shared data and reusable technology, with security built in, instead of starting from scratch for every new challenge. That is the transformation, and it is great to see it on the investor stage.",
+        "de": "Ich bin stolz, dass die AI Factory beim P&G Investor Day 2026 vorgestellt wurde. Am meisten freut mich, was sie möglich macht: Teams in ganz P&G entwickeln, testen und skalieren KI auf gemeinsamen Daten und wiederverwendbarer Technologie, mit eingebauter Sicherheit, statt bei jeder neuen Herausforderung bei null anzufangen. Genau das ist die Transformation, und es ist großartig, sie auf der Investorenbühne zu sehen.",
+        "zh": "很自豪 AI Factory 在 2026 年宝洁投资者日上得到展示。最让我自豪的是它所带来的改变：宝洁各地的团队基于共享数据和可复用技术、在内置安全保障下开发、测试并规模化 AI 能力，而不必每遇到新挑战都从零开始。这正是转型所在，能在投资者舞台上看到它，令人振奋。"
+      },
+      "video": {
+        "url": "https://www.youtube.com/watch?v=zugrFXjm2m8",
+        "title": "How Data and AI Are Changing the Way P&G Operates"
+      }
     },
     {
       "date": "2026-11-05",

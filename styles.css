@@ -1432,6 +1432,32 @@ body {
     padding-left: 1rem;
     margin: 0 0 1rem;
     max-width: 70ch;
+    white-space: pre-line; /* "\n" in an excerpt = paragraph/list break on the page */
+}
+
+/* Lorenz's own comment on an item: visually distinct from the verbatim quotes */
+.pg-ai-news-comment {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--text-primary);
+    background: rgba(0, 61, 165, 0.12);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    margin: 0 0 1rem;
+    max-width: 70ch;
+}
+
+.pg-ai-news-comment strong {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-cyan);
+    margin-bottom: 0.25rem;
+}
+
+.pg-ai-news-more + .pg-ai-news-more {
+    margin-left: 1.25rem;
 }
 
 .pg-ai-news-more {

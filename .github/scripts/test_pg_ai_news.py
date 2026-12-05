@@ -38,6 +38,9 @@ assert not validate(CAND, META, {"is_ai": False, "excerpts": []}, TEXT, set(), T
 # related-post teaser cards are not part of the article
 assert paragraphs('<main><p>Body.</p><a href="/blogs/y/" class="blog-item event_internal_link">'
                   '<p>Teaser about AI.</p></a></main><p>Footer.</p>') == ["Body."]
+# inline markup before punctuation adds no space ("Engine , which" broke verbatim checks)
+assert paragraphs("<main><p>Our <strong>Engine</strong>, which <em>is</em> it.</p></main>") == [
+    "Our Engine, which is it."]
 # transcripts: only P&G speakers are quotable, and quotes are credited to who said them
 T = ''.join(f'<div class="text-lg font-bold text-default md:text-xl">{n}</div> <!--[0-->'
             f'<div class="text-sm italic text-muted">{r}</div><p class="text-default mt-2">{x}</p>'
