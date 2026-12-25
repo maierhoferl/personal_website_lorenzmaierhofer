@@ -306,6 +306,25 @@
         .footer a { color: #999; text-decoration: none; }
         .footer strong { color: var(--red); }
 
+        /* ===== SCREEN: fluid below A4 width (print keeps the A4 layout) ===== */
+        @media screen and (max-width: 820px) {
+            html, body, .page { width: 100%; min-height: 0; }
+            .page { padding: 16px; }
+            .header { padding: 24px 20px; }
+            .phoneme-table { display: block; overflow-x: auto; }
+            .phoneme-table th { white-space: nowrap; }
+            .section-body, .science-body, .insight-box, .phoneme-table,
+            .benefit-box .b-title { font-size: 15px; }
+            .science-card .sci-label, .benefit-box .b-desc, .header-badge, .header-sub,
+            .cta-sub, .app-store-pill, .qr-label, .footer { font-size: 13px; }
+        }
+        @media screen and (max-width: 560px) {
+            .science-row, .cta-section { flex-direction: column; }
+            .benefits-grid { grid-template-columns: 1fr; }
+            .header-top, .footer { flex-wrap: wrap; gap: 8px; }
+            .cta-section { padding: 24px 20px; }
+        }
+
         /* ===== PRINT ===== */
         @media print {
             html, body { width: 210mm; }

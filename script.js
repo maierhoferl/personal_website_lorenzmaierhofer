@@ -307,7 +307,7 @@ if ('IntersectionObserver' in window) {
         link.addEventListener('click', closeMenu);
     });
     window.addEventListener('resize', () => {
-        if (window.innerWidth > 480) closeMenu();
+        if (window.innerWidth >= 1024) closeMenu();
     });
 })();
 

@@ -960,7 +960,7 @@ p, li, a, span, div {
 /* ---- BENEFITS SECTION ---- */
 .benefits-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 1.5rem;
     max-width: var(--container-max);
     margin: 0 auto;
@@ -1096,14 +1096,14 @@ p, li, a, span, div {
 
 /* Features grid variant for 5 cards */
 .features-grid-5 {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
     gap: 1rem;
 }
 
 /* ---- APP FEATURES GRID ---- */
 .app-features-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 1.25rem;
     max-width: var(--container-max);
     margin: 0 auto;
@@ -1407,6 +1407,10 @@ p, li, a, span, div {
         max-width: 100%;
     }
 
+    .hero-badge {
+        align-self: center;
+    }
+
     .hero-cta-group {
         justify-content: center;
     }
@@ -1472,11 +1476,24 @@ p, li, a, span, div {
     }
 
     .footer-links {
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
         justify-content: center;
     }
 
     .section-wave {
         height: 40px;
+    }
+
+    .blog-post-body {
+        overflow-wrap: anywhere;
+    }
+
+    /* Wide comparison tables scroll sideways instead of being cut off */
+    .blog-post-body table {
+        display: block;
+        overflow-x: auto;
+        overflow-wrap: normal;
     }
 }
 
@@ -1531,7 +1548,7 @@ p, li, a, span, div {
 
     .grimasso-lang-switcher .lang-switch {
         padding: 0.25rem 0.4rem;
-        font-size: 0.65rem;
+        font-size: 0.75rem;
     }
 
     .hero-deco { display: none !important; }
@@ -2025,7 +2042,7 @@ p, li, a, span, div {
 }
 .endorsed-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 24px;
     margin-bottom: 48px;
 }
@@ -2117,7 +2134,7 @@ p, li, a, span, div {
    to handle longer link labels ("For Professionals")
    ============================================ */
 
-@media (max-width: 768px) {
+@media (max-width: 1023px) {
     /* Show hamburger button */
     .hamburger {
         display: flex;
@@ -2153,17 +2170,15 @@ p, li, a, span, div {
         z-index: 99;
     }
     .nav-menu.is-open {
-        max-height: 320px;
+        max-height: calc(100vh - 5rem);
+        max-height: calc(100dvh - 5rem);
+        overflow-y: auto;
         opacity: 1;
         pointer-events: auto;
     }
 
     [data-theme="dark"] .nav-menu {
         background: rgba(26, 26, 46, 0.98);
-    }
-
-    .nav-container {
-        position: relative;
     }
 
     .nav-menu li {
