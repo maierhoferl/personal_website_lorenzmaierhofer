@@ -159,10 +159,10 @@ def landing(l, t, a):
 </section>
 <section class="talk" id="ratings">
   <h2>{t['h_talk']}</h2>
-  <p>{t['p_talk']} <a href="{APP}comments/" target="_blank" rel="noopener">{t['talk_open']}</a></p>
+  <p>{t['p_talk']} <a href="{APP}comments/?lang={l}" target="_blank" rel="noopener">{t['talk_open']}</a></p>
   <!-- comments --><!-- /comments -->
   <details class="write" open><summary>{a['tell']}</summary>
-  <iframe src="{APP}comments/" title="{e(t['talk_title'])}" loading="lazy"></iframe></details>
+  <iframe src="{APP}comments/?lang={l}" title="{e(t['talk_title'])}" loading="lazy"></iframe></details>
 </section>
 <section class="faq">
   <h2>{t['h_faq']}</h2>
