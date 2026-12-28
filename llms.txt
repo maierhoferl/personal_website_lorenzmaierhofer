@@ -19,7 +19,7 @@ Lorenz Maierhofer is an AI and Data Science leader with expertise in AI Transfor
 - [Home](https://lorenzmaierhofer.com/): Main profile and biography
 - [News](https://lorenzmaierhofer.com/news.html): Articles, talks, and updates
 - [Personal Apps](https://lorenzmaierhofer.com/projects.html): Apps built in his own time: PhotoMosaic, FinTracker, Grimasso and Offgrid Media
-- [Professional Projects](https://lorenzmaierhofer.com/experience.html): AI and data science initiatives at Procter & Gamble since 2016
+- [Professional Projects](https://lorenzmaierhofer.com/experience.html): AI and data science initiatives at Procter & Gamble since 2014
 - [Speaking](https://lorenzmaierhofer.com/speaking.html): Speaker bios (short/medium/long), headshots, talk topics and booking contact
 
 ## Personal Apps
