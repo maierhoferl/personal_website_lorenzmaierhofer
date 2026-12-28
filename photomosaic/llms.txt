@@ -11,8 +11,8 @@
 ## What it makes
 
 - Photo mosaic: many of the user's photos form one large picture. Needs a main picture and photos.
-- Stone mosaic: one picture becomes coloured stones. Styles: Roman, Byzantine, Klimt, Cubist, Gaudí, Islamic, square tiles. Needs only that picture.
-- Word made of photos: a name or short word whose letters are made of photos. Needs only photos.
+- Stone mosaic: one picture becomes coloured stones. Eleven styles: Roman, Byzantine, Klimt, Cubist, Gaudí, Islamic, square tiles, stained glass, toy bricks, beads, cross-stitch. Needs only that picture.
+- Text/Shape: a name, a number, a short word, a heart, a star, a circle or the user's own outline on a plain or transparent background, filled with photos or stones. Needs no main picture, and no photos if filled with stones.
 
 ## Facts
 
@@ -20,7 +20,7 @@
 - Platform: any modern browser on computer, tablet or phone; nothing to install
 - Privacy: all computing, face detection included, happens on the user's device. The app's content security policy blocks outgoing connections. Only the separate comments page contacts a server, and it never receives pictures.
 - Input: JPEG, PNG, WebP, HEIC (iPhone), whole ZIP archives (for example Google Photos or iCloud exports). Not TIFF or RAW.
-- Output: JPEG, PNG, WebP (not in Safari), PDF in original size, PDF poster on A4 sheets, one zoomable HTML file (not for stone mosaics)
+- Output: JPEG, PNG, WebP (not in Safari), PDF in original size, PDF poster on A4 sheets, one zoomable HTML file (not for stone mosaics), short video (MP4 or WebM, depending on the browser), building plan for stone mosaics (PDF with a colour list, piece counts and numbered A4 sheets)
 - Size: 10 × 15 cm to A0 (84.1 × 118.9 cm), up to 300 dpi, limited by device memory
 - Layout: 10 to 150 tiles per row, larger blocks mixed in, tilted photos, text over or in the mosaic, single photos can be swapped
 - Languages of the app: English, Chinese, Hindi, Spanish, French, Arabic, Bengali, Portuguese, Russian, Urdu, German
