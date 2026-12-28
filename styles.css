@@ -1638,6 +1638,35 @@ body {
     color: var(--accent-cyan);
 }
 
+.project-refs {
+    margin-bottom: 1.5rem;
+}
+
+.project-refs ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.project-refs li {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+}
+
+.project-refs a {
+    color: var(--accent-cyan);
+    text-decoration: none;
+}
+
+.project-refs a:hover {
+    text-decoration: underline;
+}
+
+.project-refs span {
+    color: var(--text-muted);
+}
+
 /* Tech Section */
 .tech-section {
     padding: var(--section-padding) 0;
