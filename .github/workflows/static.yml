@@ -55,7 +55,7 @@ jobs:
       - name: Remove build scripts and internal notes
         run: |
           find . -path ./.git -prune -o -type f \( -name '*.py' -o -name '*.sh' \) -exec rm -f {} +
-          rm -f CLAUDE.md
+          rm -rf CLAUDE.md README.md do-work
       - name: Upload artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa  # v3.0.1
         with:
