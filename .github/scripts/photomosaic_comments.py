@@ -11,7 +11,7 @@ import urllib.request
 from html import escape
 
 API = "https://photomosaic-comments.maierhofer-l.workers.dev/comments"
-APP_ID = "https://maierhoferl.github.io/PhotoMosaic/#app"
+APP_ID = "https://mosaic.lorenzmaierhofer.com/#app"
 SHOWN = 100  # ponytail: newest 100 on the page, the rating still counts all; paginate if it ever gets there
 # path: (average, one rating)
 PAGES = {

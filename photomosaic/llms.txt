@@ -2,10 +2,10 @@
 
 > Free photo mosaic and stone mosaic maker that runs entirely in the browser. No upload, no account, no ads, no watermark. By Lorenz Maierhofer.
 
-- Open the app: https://maierhoferl.github.io/PhotoMosaic/
+- Open the app: https://mosaic.lorenzmaierhofer.com/
 - Overview, examples, FAQ: https://lorenzmaierhofer.com/photomosaic/
 - Guide (tile counts, print sizes, file types, photo export): https://lorenzmaierhofer.com/photomosaic/guide/
-- Ratings and comments, read and write: https://maierhoferl.github.io/PhotoMosaic/comments/
+- Ratings and comments, read and write: https://mosaic.lorenzmaierhofer.com/comments/
 - Source code: https://github.com/maierhoferl/PhotoMosaic
 
 ## What it makes

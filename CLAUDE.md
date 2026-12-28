@@ -127,11 +127,11 @@ All 20 HTML files are generated, not hand-edited. The generator and its per-loca
 
 ## PhotoMosaic Subsite
 
-Landing page and `guide/` for the web app at `maierhoferl.github.io/PhotoMosaic/` (repo `../PhotoMosaic`), in EN (root), `de`, `fr`, `zh`.
+Landing page and `guide/` for the web app at `mosaic.lorenzmaierhofer.com/` (repo `../PhotoMosaic`), in EN (root), `de`, `fr`, `zh`.
 
 - All 8 pages and the `<!-- PhotoMosaic -->` block of `sitemap.xml` are generated: `python3 photomosaic/_build/build.py`. Site copy is in `_build/strings.py`; step, style and setting texts are read from the app's `lang/*.js` at build time, so rerun it when those change
 - Standalone `photomosaic.css` in the app's lapis and gold; does not load the shared `styles.css` / `script.js`
-- Ratings: `.github/scripts/photomosaic_comments.py` writes the approved comments into the landing pages' HTML and JSON-LD (`aggregateRating`, `review`) on every deploy and daily via `static.yml`, for search engines. The repo keeps the `<!-- comments -->` block empty, so don't commit its output. Self-check: `python3 .github/scripts/test_photomosaic_comments.py`. Writing goes through the app's own `comments/?lang=xx` page in an iframe, because the Worker's `ALLOWED_ORIGIN` only accepts posts from `maierhoferl.github.io`. New comments wait for approval (`node comments-api/review.mjs` in the app repo)
+- Ratings: `.github/scripts/photomosaic_comments.py` writes the approved comments into the landing pages' HTML and JSON-LD (`aggregateRating`, `review`) on every deploy and daily via `static.yml`, for search engines. The repo keeps the `<!-- comments -->` block empty, so don't commit its output. Self-check: `python3 .github/scripts/test_photomosaic_comments.py`. Writing goes through the app's own `comments/?lang=xx` page in an iframe, because the Worker's `ALLOWED_ORIGINS` only accepts posts from `mosaic.lorenzmaierhofer.com` and `maierhoferl.github.io`. New comments wait for approval (`node comments-api/review.mjs` in the app repo)
 - `img/` was rendered with the app itself from Vermeer's painting (public domain); `mode-*.webp`, `logo.svg`, `icon.svg` and `og.png` are copies from the app repo
 - `photomosaic/llms.txt` and the PhotoMosaic entry in the root `llms.txt` are hand-written; keep them in step with the app
 

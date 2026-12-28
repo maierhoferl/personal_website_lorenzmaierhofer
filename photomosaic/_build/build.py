@@ -7,7 +7,7 @@ from strings import L
 
 OUT = Path(__file__).resolve().parent.parent
 APPREPO = OUT.parent.parent / "PhotoMosaic"
-SITE, APP = "https://lorenzmaierhofer.com/", "https://maierhoferl.github.io/PhotoMosaic/"
+SITE, APP = "https://lorenzmaierhofer.com/", "https://mosaic.lorenzmaierhofer.com/"
 BASE, PERSON = SITE + "photomosaic/", {"@id": SITE + "#person"}
 TAG = {"en": "en", "de": "de", "fr": "fr", "zh": "zh-Hans"}
 STYLES = ["klimt", "byzantine", "roman", "cubist", "gaudi", "islamic", "pool"]
