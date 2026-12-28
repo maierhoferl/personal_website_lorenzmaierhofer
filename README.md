@@ -8,10 +8,11 @@ Live at **[lorenzmaierhofer.com](https://lorenzmaierhofer.com)**. Static HTML/CS
 
 | Path | What it is |
 |------|------------|
-| `index.html`, `news.html`, `projects.html` | Main site (English) |
+| `index.html`, `news.html`, `projects.html`, `experience.html`, `speaking.html` | Main site (English) |
 | `de/`, `zh/` | German and Simplified Chinese versions of the main site |
 | `styles.css`, `script.js` | Shared styling and behaviour for all main-site pages |
 | `grimasso/` | Landing page for the Grimasso tongue-training app (EN, DE, FR, ZH) |
+| `photomosaic/` | Landing page and guide for the PhotoMosaic web app (EN, DE, FR, ZH, generated) |
 | `offgridmedia/` | Landing, privacy and age-rating pages for the Offgrid Media iOS app (10 locales, generated) |
 | `linkedin_posts.json` | LinkedIn posts embedded on the news page |
 | `pg_ai_news.json`, `news.xml` | P&G AI News feed data and its RSS feed |
@@ -46,6 +47,14 @@ Needs repo secret `GEMINI_API_KEY` and repo variable `SEC_USER_AGENT`.
 python3 .github/scripts/test_pg_ai_news.py                  # self-check
 python3 .github/scripts/pg_ai_news.py --manual items.json   # add items by hand: {url: [excerpt, ...]}
 python3 .github/scripts/news_feed.py                        # rebuild news.xml after editing the JSON
+```
+
+## PhotoMosaic pages
+
+The 8 HTML files under `photomosaic/` are generated, along with their part of `sitemap.xml`. Needs `node` and the app repo in `../PhotoMosaic`:
+
+```bash
+python3 photomosaic/_build/build.py
 ```
 
 ## Offgrid Media pages

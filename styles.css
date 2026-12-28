@@ -200,10 +200,15 @@ body {
     gap: 2rem;
 }
 
-/* Six nav items: tighten spacing so the nav stays on one line down to 1024px */
-@media (max-width: 1200px) and (min-width: 1024px) {
-    .nav-menu { gap: 1rem; }
-    .nav-link { white-space: nowrap; letter-spacing: 0.04em; font-size: 0.8rem; }
+/* Eight nav items on the main site: they fit on one line from 1360px. Between 1024px and
+   that the app pills step aside (Projects lists the apps), below comes the hamburger. */
+@media (min-width: 1024px) {
+    .nav-menu { gap: 1.1rem; }
+    .nav-link { white-space: nowrap; letter-spacing: 0.02em; font-size: 0.8rem; }
+    .nav-container:has(.photomosaic-nav) { max-width: 1360px; }
+}
+@media (min-width: 1024px) and (max-width: 1359px) {
+    .nav-menu:has(.photomosaic-nav) li:has(.grimasso-nav, .offgridmedia-nav, .photomosaic-nav) { display: none; }
 }
 
 .nav-link {
@@ -238,6 +243,17 @@ body {
 .nav-link.active::after {
     width: 100%;
 }
+
+/* PhotoMosaic spotlight nav item: the app's gold */
+.photomosaic-nav {
+    color: #E9B52F !important;
+    border: 1px solid rgba(233, 181, 47, 0.5);
+    border-radius: 4px;
+    padding: 0.2rem 0.65rem;
+}
+.photomosaic-nav::after { display: none; }
+.photomosaic-nav:hover { border-color: #E9B52F; background: rgba(233, 181, 47, 0.08); }
+[data-theme="light"] .photomosaic-nav { color: #7A5700 !important; border-color: #7A5700; }
 
 /* Offgrid Media spotlight nav item */
 .offgridmedia-nav {
@@ -2006,7 +2022,7 @@ body {
     }
 }
 
-/* The six nav items need ~1010px (German), so everything below gets the hamburger.
+/* The nav items need ~1010px (German, without app pills), so everything below gets the hamburger.
    Keep in sync with the resize handler in script.js and both subsites. */
 @media (max-width: 1023px) {
     /* Show hamburger */
@@ -2079,6 +2095,10 @@ body {
         border-left: 3px solid var(--accent-cyan);
         padding-left: calc(1.5rem - 3px);
         background: rgba(0, 212, 255, 0.05);
+    }
+
+    .photomosaic-nav {
+        margin: 0.5rem 1rem;
     }
 
     /* Grimasso link keeps its green glow in the dropdown */

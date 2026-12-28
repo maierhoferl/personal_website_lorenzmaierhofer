@@ -6,6 +6,10 @@ on:
   push:
     branches: ["main"]
 
+  # Once a day, so newly approved PhotoMosaic comments get into the pages
+  schedule:
+    - cron: "20 4 * * *"
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -41,6 +45,11 @@ jobs:
       # sitemap.xml is hand-edited; stamp <lastmod> from git so it never ships stale
       - name: Stamp sitemap lastmod
         run: python3 .github/scripts/sitemap_lastmod.py
+      # Approved comments become part of the HTML, for search engines. If the comments can't be fetched,
+      # a push still deploys (without them), a daily run stops and leaves the live site as it is.
+      - name: Add PhotoMosaic comments
+        continue-on-error: ${{ github.event_name != 'schedule' }}
+        run: python3 .github/scripts/photomosaic_comments.py
       - name: Upload artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa  # v3.0.1
         with:
@@ -55,6 +64,7 @@ jobs:
       # Tells Bing/Yandex/Seznam (and Bing-backed AI search) which pages changed.
       # Key file lives at /<key>.txt; never fails the deploy.
       - name: Ping IndexNow
+        if: github.event_name != 'schedule'  # nothing was committed
         continue-on-error: true
         env:
           BEFORE: ${{ github.event.before }}

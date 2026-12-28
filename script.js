@@ -7,7 +7,7 @@
 (function () {
   if (localStorage.getItem('langChosen')) return;
   // App subsites handle their own language detection
-  if (/^\/(grimasso|offgridmedia)\//.test(window.location.pathname)) return;
+  if (/^\/(grimasso|offgridmedia|photomosaic)\//.test(window.location.pathname)) return;
 
   const lang = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
   const path = window.location.pathname;

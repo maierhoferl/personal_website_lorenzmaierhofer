@@ -1,0 +1,88 @@
+/* PhotoMosaic subsite. Lapis and gold come from the app; as there, gold fills only mark the next step. */
+:root {
+  --lapis: #16245c; --card: #1d2e6c; --edge: #5b6db4; --pale: #c3cdf2; --gold: #e9b52f; --shelf: #e3e3e3; --ink: #1b1b1b;
+  --display: Optima, Candara, "Noto Sans", "Avenir Next", sans-serif;
+  --side: max(20px, 50vw - 620px);
+  font: 17px/1.55 "Avenir Next", Avenir, "Segoe UI Variable Text", "Segoe UI", Ubuntu, system-ui, sans-serif; color: var(--ink);
+}
+:lang(zh) { --display: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; line-height: 1.75; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 5vw, 4rem); } h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); } h3 { font-size: 1.25rem; }
+p { margin: 0; max-width: 68ch; text-wrap: pretty; }
+a { color: var(--lapis); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--lapis); outline-offset: 3px; }
+:is(.bar, .hero, .priv, .end) :focus-visible { outline-color: #fff; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 8px; top: 8px; z-index: 9; background: #fff; padding: 8px 14px; }
+.go { display: inline-block; padding: 13px 24px; border-radius: 4px; background: var(--gold); color: var(--ink); font-weight: 600; text-decoration: none; }
+.go:hover { background: #f4cf66; }
+
+.bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; padding: 10px var(--side); background: var(--lapis); }
+.bar .logo { margin-inline-end: auto; } .logo img { height: 46px; width: auto; }
+.bar nav { display: flex; gap: 4px 18px; } .bar nav a { color: #fff; text-decoration: none; padding: 6px 0; } .bar nav a:hover, .bar [aria-current] { text-decoration: underline; }
+.bar .langs { gap: 12px; } .bar .langs a { color: var(--pale); font-size: 15px; } .bar .go { padding: 9px 16px; }
+
+section { padding: clamp(48px, 7vw, 92px) var(--side); }
+section > h2 { margin-bottom: 28px; } section > h2 + p { margin: -10px 0 30px; }
+
+.hero { overflow-x: clip; /* the slider thumb may stick out */ background: var(--lapis); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 40px 72px; align-items: center; padding-block: clamp(28px, 4vw, 56px); }
+.lede { font-size: 1.2rem; margin: 22px 0 30px; } .hero .lede { color: var(--pale); max-width: 46ch; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; } .quiet { color: #fff; } .free { margin-top: 18px; color: var(--pale); font-size: 15px; }
+.compare { --cut: 38%; position: relative; width: min(100%, 66vh); margin-inline: auto; aspect-ratio: 3 / 4; background: var(--card); }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; }
+#mosaic { clip-path: inset(0 0 0 var(--cut)); }
+.compare::after { content: ""; position: absolute; inset-block: 0; left: var(--cut); width: 3px; margin-left: -1.5px; background: var(--gold); pointer-events: none; }
+/* The slider lies invisible over the picture. Its thumb is drawn, so everybody sees what to drag. */
+#cut { position: absolute; inset: 0; width: calc(100% + 44px); height: 100%; margin: 0 -22px; appearance: none; -webkit-appearance: none; background: none; cursor: ew-resize; touch-action: pan-y; }
+#cut::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 44px; border: 3px solid #fff; background: var(--gold); transform: rotate(45deg) scale(.7); border-radius: 4px; }
+#cut::-moz-range-thumb { width: 38px; height: 38px; border: 3px solid #fff; background: var(--gold); transform: rotate(45deg) scale(.7); border-radius: 4px; }
+.picks { border: 0; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.picks legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.picks label { position: relative; cursor: pointer; } .picks input { position: absolute; opacity: 0; }
+.picks span { display: block; padding: 6px 13px; border: 1px solid var(--edge); border-radius: 4px; font-size: 15px; }
+.picks span:hover { border-color: #fff; } .picks :checked + span { background: #fff; color: var(--lapis); border-color: #fff; } .picks :focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+.cap { margin: 14px auto 0; font-size: 14px; color: var(--pale); text-align: center; }
+
+figure { margin: 0; } figcaption { padding-top: 14px; } figcaption p { margin-top: 6px; }
+.three { display: grid; grid-template-columns: 2fr 1fr; gap: 36px 40px; } .three .photo { grid-row: span 2; } .three .photo h3 { font-size: 1.6rem; } .three img { width: 100%; }
+
+.how { background: var(--shelf); } .two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px 56px; align-items: center; } .two img { box-shadow: 0 14px 40px rgb(22 36 92 / .28); }
+ol { margin: 0; padding-inline-start: 1.4em; } ol li { margin-bottom: 14px; padding-inline-start: 6px; } ol li::marker { color: var(--lapis); font-weight: 600; } .how li b { display: block; font: 600 1.2rem/1.3 var(--display); }
+
+.seven { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 36px 24px; } .seven figure:first-child { grid-column: span 2; grid-row: span 2; } .seven img { width: 100%; } .seven p { font-size: 15px; }
+
+.priv { background: var(--lapis); color: #fff; display: grid; grid-template-columns: 1fr 1.4fr; gap: 20px 64px; } .priv p + p { margin-top: 16px; } .priv a { color: #fff; }
+
+.talk { background: var(--shelf); scroll-margin-top: 60px; }
+iframe { display: block; width: 100%; height: min(880px, 85vh); border: 0; background: #cdcdcd; }
+
+.average { font: 600 1.3rem/1.3 var(--display); }
+.said { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; margin: 18px 0 32px; }
+.said article { background: #fff; padding: 18px 20px; } .said p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0 12px; }
+.said footer { padding: 0; background: none; color: #555; display: flex; justify-content: space-between; gap: 12px; } .said b { color: var(--ink); overflow-wrap: anywhere; }
+.stars { color: #8a6100; letter-spacing: 2px; }
+
+.faq details { border-top: 1px solid #a8a8a8; max-width: 860px; } .faq details:last-of-type { border-bottom: 1px solid #a8a8a8; }
+summary { cursor: pointer; padding: 16px 0; font: 600 1.15rem/1.35 var(--display); } .faq details p { padding-bottom: 20px; }
+
+.end { background: var(--lapis); color: #fff; } .end h2 { margin-bottom: 10px; } .end > p { color: var(--pale); margin: 0 0 24px; } .end h3 { margin: 52px 0 10px; font-size: 1.05rem; }
+.end .applangs { max-width: none; display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; } .applangs a { color: #fff; }
+footer { padding: 28px var(--side) 40px; background: #0f1840; color: var(--pale); font-size: 14px; } footer p + p { margin-top: 8px; } footer a { color: #fff; }
+
+.guide { max-width: 800px; margin: 0 auto; padding: 56px 20px 72px; } .guide h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); } .guide h2 { margin: 56px 0 14px; } .guide h3 { margin: 32px 0 10px; } .guide p { margin: 12px 0; } .guide .lede { margin: 20px 0; }
+.wide { overflow-x: auto; margin: 20px 0; } table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; } th, td { text-align: start; padding: 11px 16px 11px 0; border-bottom: 1px solid #c9c9c9; vertical-align: top; } thead th { border-bottom: 2px solid var(--lapis); } tbody th { font-weight: 600; white-space: nowrap; }
+dt { font: 600 1.1rem/1.3 var(--display); margin-top: 20px; } dd { margin: 4px 0 0; max-width: 68ch; }
+
+@media (max-width: 860px) {
+  .hero, .two, .priv, .three { grid-template-columns: minmax(0, 1fr); } .three .photo { grid-row: auto; }
+  .seven { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .compare { width: min(100%, 400px); }
+}
+@media (max-width: 560px) {
+  .bar { position: static; } .bar .go { display: none; } .logo img { height: 40px; } .bar .langs { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+#cut:focus-visible { outline: none; } .compare:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; }

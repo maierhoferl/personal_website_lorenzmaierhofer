@@ -1,0 +1,32 @@
+# PhotoMosaic
+
+> Free photo mosaic and stone mosaic maker that runs entirely in the browser. No upload, no account, no ads, no watermark. By Lorenz Maierhofer.
+
+- Open the app: https://maierhoferl.github.io/PhotoMosaic/
+- Overview, examples, FAQ: https://lorenzmaierhofer.com/photomosaic/
+- Guide (tile counts, print sizes, file types, photo export): https://lorenzmaierhofer.com/photomosaic/guide/
+- Ratings and comments, read and write: https://maierhoferl.github.io/PhotoMosaic/comments/
+- Source code: https://github.com/maierhoferl/PhotoMosaic
+
+## What it makes
+
+- Photo mosaic: many of the user's photos form one large picture. Needs a main picture and photos.
+- Stone mosaic: one picture becomes coloured stones. Styles: Roman, Byzantine, Klimt, Cubist, Gaudí, Islamic, square tiles. Needs only that picture.
+- Word made of photos: a name or short word whose letters are made of photos. Needs only photos.
+
+## Facts
+
+- Price: free, no paid version
+- Platform: any modern browser on computer, tablet or phone; nothing to install
+- Privacy: all computing, face detection included, happens on the user's device. The app's content security policy blocks outgoing connections. Only the separate comments page contacts a server, and it never receives pictures.
+- Input: JPEG, PNG, WebP, HEIC (iPhone), whole ZIP archives (for example Google Photos or iCloud exports). Not TIFF or RAW.
+- Output: JPEG, PNG, WebP (not in Safari), PDF in original size, PDF poster on A4 sheets, one zoomable HTML file (not for stone mosaics)
+- Size: 10 × 15 cm to A0 (84.1 × 118.9 cm), up to 300 dpi, limited by device memory
+- Layout: 10 to 150 tiles per row, larger blocks mixed in, tilted photos, text over or in the mosaic, single photos can be swapped
+- Languages of the app: English, Chinese, Hindi, Spanish, French, Arabic, Bengali, Portuguese, Russian, Urdu, German
+- Languages of these pages: English, German (/de/), French (/fr/), Chinese (/zh/)
+
+## Limits
+
+- No API and no command line: a person has to use the app in a browser
+- Closing the page discards the pictures unless "Keep pictures on this device" is on

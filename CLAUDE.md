@@ -10,9 +10,10 @@ Personal website for Lorenz Maierhofer, Senior Director and Global Lead for Deci
 
 **Static HTML/CSS/JS site with multilingual support (English/German/French/Chinese)**
 
-- Root level: English pages (`index.html`, `news.html`, `projects.html`)
+- Root level: English pages (`index.html`, `news.html`, `projects.html` = Personal Projects, `experience.html` = Professional Experience, `speaking.html`)
 - `/de/` folder: German pages (same structure)
 - `/grimasso/` folder: Quadrilingual Grimasso app subsite (EN, DE `/de/`, FR `/fr/`, ZH `/zh/`)
+- `/photomosaic/` folder: PhotoMosaic web app subsite (EN, DE, FR, ZH), see below
 - `/offgridmedia/` folder: 10-locale Offgrid Media app subsite — see below
 - Single shared `styles.css` and `script.js` (German/French pages reference via `../`)
 - `grimasso/grimasso-styles.css` and `grimasso/grimasso-script.js` for Grimasso branding
@@ -122,6 +123,16 @@ All 20 HTML files are generated, not hand-edited. The generator and its per-loca
 - Never claim playback speed, sleep timer, subtitles, iCloud/cross-device sync, or a macOS version — none exist
 - Never lead with downloading or "save from any link"; that framing caused an App Review 5.2.3 rejection. Import is the primary path, links are secondary, and the notice "only add content you have the right to keep" stays on the page
 - The app has no analytics; the website does (Plausible). The privacy page states both
+
+## PhotoMosaic Subsite
+
+Landing page and `guide/` for the web app at `maierhoferl.github.io/PhotoMosaic/` (repo `../PhotoMosaic`), in EN (root), `de`, `fr`, `zh`.
+
+- All 8 pages and the `<!-- PhotoMosaic -->` block of `sitemap.xml` are generated: `python3 photomosaic/_build/build.py`. Site copy is in `_build/strings.py`; step, style and setting texts are read from the app's `lang/*.js` at build time, so rerun it when those change
+- Standalone `photomosaic.css` in the app's lapis and gold; does not load the shared `styles.css` / `script.js`
+- Ratings: `.github/scripts/photomosaic_comments.py` writes the approved comments into the landing pages' HTML and JSON-LD (`aggregateRating`, `review`) on every deploy and daily via `static.yml`, for search engines. The repo keeps the `<!-- comments -->` block empty, so don't commit its output. Self-check: `python3 .github/scripts/test_photomosaic_comments.py`. Writing goes through the app's own `comments/` page in an iframe, because the Worker's `ALLOWED_ORIGIN` only accepts posts from `maierhoferl.github.io`. New comments wait for approval (`node comments-api/review.mjs` in the app repo)
+- `img/` was rendered with the app itself from Vermeer's painting (public domain); `mode-*.webp`, `logo.svg`, `icon.svg` and `og.png` are copies from the app repo
+- `photomosaic/llms.txt` and the PhotoMosaic entry in the root `llms.txt` are hand-written; keep them in step with the app
 
 ## P&G AI News (news.html)
 
