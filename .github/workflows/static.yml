@@ -50,14 +50,16 @@ jobs:
       - name: Add PhotoMosaic comments
         continue-on-error: ${{ github.event_name != 'schedule' }}
         run: python3 .github/scripts/photomosaic_comments.py
+      # upload-pages-artifact has no exclude input, so drop internal files from the CI checkout.
+      # Must stay after the last step that runs a repo script.
+      - name: Remove build scripts and internal notes
+        run: |
+          find . -path ./.git -prune -o -type f \( -name '*.py' -o -name '*.sh' \) -exec rm -f {} +
+          rm -f CLAUDE.md
       - name: Upload artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa  # v3.0.1
         with:
-          # Upload entire repository except build scripts
           path: '.'
-          exclude: |
-            **/*.py
-            **/*.sh
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e  # v4.0.5
