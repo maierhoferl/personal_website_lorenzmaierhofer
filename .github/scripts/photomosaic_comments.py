@@ -2,7 +2,8 @@
 
 Runs on every deploy and once a day (static.yml), only on the checked-out copy: the repo keeps the pages
 without comments. Fills the <!-- comments --> block, adds aggregateRating and reviews to the JSON-LD and
-moves the sitemap date to the newest comment. Comments are strangers' text: everything is escaped.
+moves the sitemap date to the newest comment. Also puts the average ratings of PhotoMosaic and
+FinTracker next to their buttons on the Personal Apps pages. Comments are strangers' text: everything is escaped.
 """
 import json
 import re
@@ -11,6 +12,7 @@ import urllib.request
 from html import escape
 
 API = "https://photomosaic-comments.maierhofer-l.workers.dev/comments"
+FINTRACKER_API = "https://fintracker-comments.maierhofer-l.workers.dev/comments"
 APP_ID = "https://mosaic.lorenzmaierhofer.com/#app"
 SHOWN = 100  # ponytail: newest 100 on the page, the rating still counts all; paginate if it ever gets there
 # path: (average, one rating)
@@ -43,19 +45,36 @@ def fetch():
     return data
 
 
+def shown(data, texts):
+    average = f"{data['average']:.1f}"
+    return average.replace(".", ",") if texts in (PAGES["de/"], PAGES["fr/"]) else average
+
+
+def badge(page, data, texts, app):
+    """A Personal Apps page with the average rating next to the buttons of one app. Empty without comments."""
+    text = ""
+    if data["count"]:
+        avg, full = shown(data, texts), int(data["average"] + 0.5)
+        text = (f'<span role="img" aria-label="{texts[0].format(avg=avg, n=data["count"])}" style="align-self: center; color: var(--text-primary); white-space: nowrap;">'
+                f'<span style="color: #f5a623;">{"★" * full}{"☆" * (5 - full)}</span> {avg} ({data["count"]})</span>')
+    page, n = re.subn(rf"<!-- {app}-rating -->.*?<!-- /{app}-rating -->",
+                      lambda _: f"<!-- {app}-rating -->{text}<!-- /{app}-rating -->", page, flags=re.S)
+    assert n == 1, "no place for the rating"
+    return page
+
+
 def render(page, data, texts):
     """The landing page with the comments in it. Without comments it stays as it is."""
     if not data["count"]:
         return page
     avg, star = texts
     average = f"{data['average']:.1f}"
-    shown = average.replace(".", ",") if texts in (PAGES["de/"], PAGES["fr/"]) else average
     cards = "".join(
         f'\n  <article><span class="stars" role="img" aria-label="{star.format(n=c["stars"])}">{"★" * c["stars"]}{"☆" * (5 - c["stars"])}</span>'
         f'<p lang="{escape(c["lang"])}" dir="auto">{escape(c["text"])}</p>'
         f'<footer><b dir="auto">{escape(c["name"])}</b> <time datetime="{escape(c["created"])}">{escape(c["created"][:10])}</time></footer></article>'
         for c in data["comments"][:SHOWN])
-    block = f'<!-- comments --><p class="average">{avg.format(avg=shown, n=data["count"])}</p>\n<div class="said">{cards}\n</div><!-- /comments -->'
+    block = f'<!-- comments --><p class="average">{avg.format(avg=shown(data, texts), n=data["count"])}</p>\n<div class="said">{cards}\n</div><!-- /comments -->'
     page, n = re.subn(r"<!-- comments -->.*?<!-- /comments -->", lambda _: block, page, flags=re.S)
     assert n == 1, "no place for comments"
     page = page.replace('<details class="write" open>', '<details class="write">')
@@ -93,6 +112,13 @@ if __name__ == "__main__":
     data = fetch()
     for path, texts in PAGES.items():
         edit(f"photomosaic/{path}index.html", lambda s: render(s, data, texts))
+    for path in ("", "de/", "zh/"):
+        edit(f"{path}projects.html", lambda s: badge(s, data, PAGES[path], "photomosaic"))
     if data["count"]:
         edit("sitemap.xml", lambda s: bump(s, data["comments"][0]["created"][:10]))
     print("PhotoMosaic comments:", data["count"])
+    # Last, so an outage here doesn't cost PhotoMosaic its comments.
+    data = get(FINTRACKER_API)
+    for path in ("", "de/", "zh/"):
+        edit(f"{path}projects.html", lambda s: badge(s, data, PAGES[path], "fintracker"))
+    print("FinTracker comments:", data["count"])
