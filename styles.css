@@ -1607,6 +1607,28 @@ body {
     line-height: 1.6;
 }
 
+.project-why {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border-inline-start: 4px solid var(--accent-purple);
+    border-radius: 8px;
+    background: rgba(139, 92, 246, 0.1);
+}
+
+.project-why strong {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.project-card .project-why p {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text-primary);
+}
+
 .project-highlights {
     display: flex;
     gap: 2rem;
