@@ -18,11 +18,11 @@ Lorenz Maierhofer is an AI and Data Science leader with expertise in AI Transfor
 
 - [Home](https://lorenzmaierhofer.com/): Main profile and biography
 - [News](https://lorenzmaierhofer.com/news.html): Articles, talks, and updates
-- [Personal Projects](https://lorenzmaierhofer.com/projects.html): Apps built in his own time: PhotoMosaic, Grimasso and Offgrid Media
-- [Professional Experience](https://lorenzmaierhofer.com/experience.html): AI and data science initiatives at Procter & Gamble since 2016
+- [Personal Apps](https://lorenzmaierhofer.com/projects.html): Apps built in his own time: PhotoMosaic, Grimasso and Offgrid Media
+- [Professional Projects](https://lorenzmaierhofer.com/experience.html): AI and data science initiatives at Procter & Gamble since 2016
 - [Speaking](https://lorenzmaierhofer.com/speaking.html): Speaker bios (short/medium/long), headshots, talk topics and booking contact
 
-## Personal Projects
+## Personal Apps
 
 - [PhotoMosaic](https://lorenzmaierhofer.com/photomosaic/): free web app that turns a picture into a mosaic, from the user's own photos or from stones in seven styles (Roman, Byzantine, Klimt, Cubist, Gaudí, Islamic, square tiles). Runs in the browser, no upload, no account, prints up to A0. App: https://maierhoferl.github.io/PhotoMosaic/ . Details for AI agents: https://lorenzmaierhofer.com/photomosaic/llms.txt
 - [Grimasso](https://lorenzmaierhofer.com/grimasso/): iPhone/iPad app for children's oral motor and myofunctional therapy. Free on the App Store. Available in English, German, French, and Chinese (Simplified). Designed around evidence-based speech therapy principles.

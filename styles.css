@@ -200,15 +200,14 @@ body {
     gap: 2rem;
 }
 
-/* Eight nav items on the main site: they fit on one line from 1360px. Between 1024px and
-   that the app pills step aside (Projects lists the apps), below comes the hamburger. */
 @media (min-width: 1024px) {
-    .nav-menu { gap: 1.1rem; }
+    .nav-menu { gap: 1.1rem; align-items: center; }
     .nav-link { white-space: nowrap; letter-spacing: 0.02em; font-size: 0.8rem; }
-    .nav-container:has(.photomosaic-nav) { max-width: 1360px; }
 }
-@media (min-width: 1024px) and (max-width: 1359px) {
-    .nav-menu:has(.photomosaic-nav) li:has(.grimasso-nav, .offgridmedia-nav, .photomosaic-nav) { display: none; }
+/* German labels are the longest and only just fit here */
+@media (min-width: 1024px) and (max-width: 1099px) {
+    .nav-menu { gap: 0.75rem; }
+    .nav-link { letter-spacing: 0; }
 }
 
 .nav-link {
@@ -244,126 +243,20 @@ body {
     width: 100%;
 }
 
-/* PhotoMosaic spotlight nav item: the app's gold */
-.photomosaic-nav {
-    color: #E9B52F !important;
-    border: 1px solid rgba(233, 181, 47, 0.5);
-    border-radius: 4px;
-    padding: 0.2rem 0.65rem;
+/* Personal Apps: the one highlighted nav item. New apps go on projects.html, not in the nav. */
+.nav-link.apps-nav {
+    color: #FFFFFF;
+    font-weight: 700;
+    background: linear-gradient(135deg, #003DA5, #0E7490);
+    border: 1px solid var(--accent-cyan);
+    border-radius: 6px;
+    padding: 0.4rem 0.85rem;
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.3);
 }
-.photomosaic-nav::after { display: none; }
-.photomosaic-nav:hover { border-color: #E9B52F; background: rgba(233, 181, 47, 0.08); }
-[data-theme="light"] .photomosaic-nav { color: #7A5700 !important; border-color: #7A5700; }
-
-/* Offgrid Media spotlight nav item */
-.offgridmedia-nav {
-    color: #5CC8F7 !important;
-    border: 1px solid rgba(92, 200, 247, 0.5);
-    border-radius: 4px;
-    padding: 0.2rem 0.65rem;
-    position: relative;
-    box-shadow: 0 0 8px rgba(92, 200, 247, 0.18), inset 0 0 6px rgba(92, 200, 247, 0.07);
-    animation: offgrid-pulse 3s ease-in-out infinite;
-    overflow: visible;
-}
-
-.offgridmedia-nav::after {
-    content: 'SOON';
-    position: absolute;
-    top: -8px;
-    right: -4px;
-    /* .nav-link::after is the underline: it pins left/bottom, which would
-       stretch this badge across the whole pill and hide the label. */
-    left: auto;
-    bottom: auto;
-    font-size: 0.6rem;
-    font-family: var(--font-mono);
-    letter-spacing: 0.05em;
-    color: #5CC8F7;
-    background: var(--bg-dark);
-    padding: 0 2px;
-    line-height: 1;
-    width: auto !important;
-    height: auto !important;
-}
-
-.offgridmedia-nav:hover,
-.offgridmedia-nav.active {
-    color: #5CC8F7 !important;
-    border-color: #5CC8F7;
-    box-shadow: 0 0 16px rgba(92, 200, 247, 0.4), inset 0 0 10px rgba(92, 200, 247, 0.12);
-    transform: scale(1.04);
-    background: rgba(92, 200, 247, 0.06);
-}
-
-.offgridmedia-nav:hover::after,
-.offgridmedia-nav.active::after {
-    width: auto !important;
-    background: var(--bg-dark) !important;
-}
-
-@keyframes offgrid-pulse {
-    0%, 100% { box-shadow: 0 0 8px rgba(92, 200, 247, 0.18), inset 0 0 6px rgba(92, 200, 247, 0.07); }
-    50% { box-shadow: 0 0 14px rgba(92, 200, 247, 0.34), inset 0 0 10px rgba(92, 200, 247, 0.13); }
-}
-
-/* Grimasso spotlight nav item */
-.grimasso-nav {
-    color: #33C759 !important;
-    border: 1px solid rgba(51, 199, 89, 0.5);
-    border-radius: 4px;
-    padding: 0.2rem 0.65rem;
-    position: relative;
-    box-shadow: 0 0 8px rgba(51, 199, 89, 0.2), inset 0 0 6px rgba(51, 199, 89, 0.08);
-    animation: grimasso-pulse 3s ease-in-out infinite;
-    overflow: visible;
-}
-
-.grimasso-nav::before {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: 4px;
-    background: radial-gradient(ellipse at center, rgba(51, 199, 89, 0.1) 0%, transparent 70%);
-    pointer-events: none;
-}
-
-.grimasso-nav::after {
-    content: 'APP';
-    position: absolute;
-    top: -8px;
-    right: -4px;
-    font-size: 0.6rem;
-    font-family: var(--font-mono);
-    letter-spacing: 0.05em;
-    color: #33C759;
-    background: var(--bg-primary);
-    padding: 0 2px;
-    line-height: 1;
-    width: auto !important;
-    height: auto !important;
-    background-color: var(--bg-primary);
-}
-
-.grimasso-nav:hover,
-.grimasso-nav.active {
-    color: #33C759 !important;
-    border-color: #33C759;
-    box-shadow: 0 0 16px rgba(51, 199, 89, 0.45), inset 0 0 10px rgba(51, 199, 89, 0.12);
-    transform: scale(1.04);
-    background: rgba(51, 199, 89, 0.06);
-}
-
-/* Override the ::after underline animation for grimasso-nav */
-.grimasso-nav:hover::after,
-.grimasso-nav.active::after {
-    width: auto !important;
-    background: var(--bg-primary) !important;
-}
-
-@keyframes grimasso-pulse {
-    0%, 100% { box-shadow: 0 0 8px rgba(51, 199, 89, 0.2), inset 0 0 6px rgba(51, 199, 89, 0.08); }
-    50% { box-shadow: 0 0 14px rgba(51, 199, 89, 0.38), inset 0 0 10px rgba(51, 199, 89, 0.14); }
+.nav-link.apps-nav::after { display: none; }
+.nav-link.apps-nav:hover,
+.nav-link.apps-nav.active {
+    box-shadow: 0 0 0 2px var(--accent-cyan), 0 0 18px rgba(0, 212, 255, 0.45);
 }
 
 /* Hamburger button (hidden on desktop) */
@@ -2022,7 +1915,7 @@ body {
     }
 }
 
-/* The nav items need ~1010px (German, without app pills), so everything below gets the hamburger.
+/* The nav items need ~1010px (German), so everything below gets the hamburger.
    Keep in sync with the resize handler in script.js and both subsites. */
 @media (max-width: 1023px) {
     /* Show hamburger */
@@ -2090,31 +1983,17 @@ body {
     }
 
     /* Active link: left accent bar instead of underline */
-    .nav-link.active {
+    .nav-link.active:not(.apps-nav) {
         color: var(--accent-cyan);
         border-left: 3px solid var(--accent-cyan);
         padding-left: calc(1.5rem - 3px);
         background: rgba(0, 212, 255, 0.05);
     }
 
-    .photomosaic-nav {
-        margin: 0.5rem 1rem;
-    }
-
-    /* Grimasso link keeps its green glow in the dropdown */
-    .grimasso-nav {
-        margin: 0.5rem 1rem;
-    }
-    .grimasso-nav::after {
-        display: block;
-    }
-
-    /* Offgrid Media link keeps its amber glow in the dropdown */
-    .offgridmedia-nav {
-        margin: 0.5rem 1rem;
-    }
-    .offgridmedia-nav::after {
-        display: block;
+    .nav-link.apps-nav {
+        margin: 0.75rem 1rem;
+        padding: 0.9rem 1rem;
+        text-align: center;
     }
 
     /* Light mode dropdown bg */
@@ -2240,5 +2119,16 @@ body {
         padding: 0.9rem 1rem;
         font-size: 0.9rem;
     }
+}
+/* inside an app card on the projects pages */
+.project-content .apple-notice {
+    width: auto;
+    margin: 1.25rem 0 0;
+}
+
+.project-content .apple-notice p {
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
 }
 /* /apple-account-notice */

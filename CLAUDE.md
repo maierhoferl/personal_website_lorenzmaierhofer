@@ -10,8 +10,9 @@ Personal website for Lorenz Maierhofer, Senior Director and Global Lead for Deci
 
 **Static HTML/CSS/JS site with multilingual support (English/German/French/Chinese)**
 
-- Root level: English pages (`index.html`, `news.html`, `projects.html` = Personal Projects, `experience.html` = Professional Experience, `speaking.html`)
+- Root level: English pages (`index.html`, `news.html`, `projects.html` = Personal Apps, `experience.html` = Professional Projects, `speaking.html`)
 - `/de/` folder: German pages (same structure)
+- Main-site nav (EN/DE/ZH): `experience.html` is "Professional Projects", `projects.html` is the highlighted "Personal Apps" entry (`.apps-nav`). New apps get a card on `projects.html`, not their own nav item
 - `/grimasso/` folder: Quadrilingual Grimasso app subsite (EN, DE `/de/`, FR `/fr/`, ZH `/zh/`)
 - `/photomosaic/` folder: PhotoMosaic web app subsite (EN, DE, FR, ZH), see below
 - `/offgridmedia/` folder: 10-locale Offgrid Media app subsite — see below
@@ -103,7 +104,7 @@ Local server needed for `linkedin_posts.json` fetch to work (CORS).
 - The app hardcodes `lorenzmaierhofer.com/offgridmedia/` and `/offgridmedia/privacy` in its App Store metadata and in-app Settings, so **neither URL may change**
 - Locales: EN at the root plus `ar de es fr hi id pt ru zh`, each with `index.html`, `privacy/index.html` and `age-rating/index.html`; `ar` is `dir="rtl"`
 - The app is rated **16+**, driven solely by `unrestrictedWebAccess: true` in `../share_to_save/fastlane/metadata/app_rating_config.json`; every content descriptor there is `NONE`. `/offgridmedia/age-rating/` explains that, states the app ships no adult material, and states plainly that it does not stop anyone storing or playing such material (no content filter, age gate or parental mode). Copy lives in `_build/strings_age.py`; keep it in sync with that JSON
-- `offgridmedia-styles.css` (deep navy + `#5CC8F7` icon-sky token layer, `--ogm-sky` / `--ogm-sky-dim`) and `offgridmedia-script.js`; both loaded after the shared `styles.css` / `script.js`. Palette is sampled from the app icon (navy field `#0A1631`–`#1B2E52`, sky strokes `#5CC8F7`, UI blue `#2F6FEC`); the `.offgridmedia-nav` spotlight badge in the root `styles.css` uses the same sky
+- `offgridmedia-styles.css` (deep navy + `#5CC8F7` icon-sky token layer, `--ogm-sky` / `--ogm-sky-dim`) and `offgridmedia-script.js`; both loaded after the shared `styles.css` / `script.js`. Palette is sampled from the app icon (navy field `#0A1631`–`#1B2E52`, sky strokes `#5CC8F7`, UI blue `#2F6FEC`)
 - Signature interaction: the hero "airplane mode" switch toggles `body.is-online`, which fades the connectivity grid while the library card stays lit
 - Scroll reveals are gated on `.ogm-anim` (added by JS) so content stays visible without JavaScript
 - `APP_STORE_URL` at the top of `offgridmedia-script.js` is `null`; set it to `https://apps.apple.com/us/app/offgrid-media` once that listing is published and every "coming soon" badge turns into a real App Store button. Do **not** point it at the old Share2Save listing (`id6766317237`)
