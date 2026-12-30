@@ -4,7 +4,11 @@
 
 - Open the app: https://mosaic.lorenzmaierhofer.com/
 - Overview, examples, FAQ: https://lorenzmaierhofer.com/photomosaic/
-- Guide (tile counts, print sizes, file types, photo export): https://lorenzmaierhofer.com/photomosaic/guide/
+- Guide (tile counts, print sizes, file types, photo export, building by hand): https://lorenzmaierhofer.com/photomosaic/guide/
+- Fuse bead pattern from a photo: https://mosaic.lorenzmaierhofer.com/fuse-bead-pattern/ (German: https://mosaic.lorenzmaierhofer.com/de/buegelperlen-vorlage/)
+- Cross-stitch pattern from a photo: https://mosaic.lorenzmaierhofer.com/cross-stitch-pattern/ (German: https://mosaic.lorenzmaierhofer.com/de/kreuzstich-vorlage/)
+- Photo mosaic as a gift: https://mosaic.lorenzmaierhofer.com/photo-mosaic-gift/ (German: https://mosaic.lorenzmaierhofer.com/de/fotomosaik-geschenk/)
+- Heart made of photos: https://mosaic.lorenzmaierhofer.com/photo-heart-collage/ (German: https://mosaic.lorenzmaierhofer.com/de/herz-aus-fotos/)
 - Ratings and comments, read and write: https://mosaic.lorenzmaierhofer.com/comments/
 - Source code: https://github.com/maierhoferl/PhotoMosaic
 
@@ -20,7 +24,8 @@
 - Platform: any modern browser on computer, tablet or phone; nothing to install
 - Privacy: all computing, face detection included, happens on the user's device. The app's content security policy blocks outgoing connections. Only the separate comments page contacts a server, and it never receives pictures.
 - Input: JPEG, PNG, WebP, HEIC (iPhone), whole ZIP archives (for example Google Photos or iCloud exports). Not TIFF or RAW.
-- Output: JPEG, PNG, WebP (not in Safari), PDF in original size, PDF poster on A4 sheets, one zoomable HTML file (not for stone mosaics), short video (MP4 or WebM, depending on the browser), building plan for stone mosaics (PDF with a colour list, piece counts and numbered A4 sheets)
+- Output: JPEG, PNG, WebP (not in Safari), PDF in original size, PDF poster on A4 sheets, one zoomable HTML file (not for stone mosaics), short video (MP4 or WebM, depending on the browser), building plan for stone mosaics (PDF with a colour list, piece counts, the steps and numbered A4 sheets)
+- Build it yourself: for a finished mosaic the app shows the steps with the user's own picture, size, number of pieces, material, difficulty and a rough time. Six crafts: photo poster from A4 sheets, fuse beads, toy bricks, square tiles, cross-stitch, free-form stones of paper or tile. Colours are typical ones, not matched to a brand
 - Size: 10 × 15 cm to A0 (84.1 × 118.9 cm), up to 300 dpi, limited by device memory
 - Layout: 10 to 150 tiles per row, larger blocks mixed in, tilted photos, text over or in the mosaic, single photos can be swapped
 - Languages of the app: English, Chinese, Hindi, Spanish, French, Arabic, Bengali, Portuguese, Russian, Urdu, German

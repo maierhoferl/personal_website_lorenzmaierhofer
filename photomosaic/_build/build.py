@@ -24,6 +24,15 @@ def app_texts(l):
     return {k: fill(v).replace("您", "你") for k, v in d.items()}
 
 
+def crafts():
+    """The six crafts with their difficulty and steps, from the app."""
+    js = f"import({json.dumps((APPREPO / 'craft.js').as_uri())}).then(m=>console.log(JSON.stringify(m.CRAFTS)))"
+    return json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+
+
+level = lambda a, c: re.split("[,，]", a["craftLevels"])[c["level"]].strip()
+
+
 def rich(s):
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", e(s, quote=False))
     return re.sub(r"\[(.+?)\]", r'<a href="https://\1" rel="noopener">\1</a>', s)
@@ -107,7 +116,7 @@ def page(l, t, sub, title, desc, body, graph, img):
 def landing(l, t, a):
     up = "../" if l != "en" else "./"
     steps = [split(a[f"how{i}"]) for i in range(1, 5)]
-    feats = [a[f"why{i}"].replace("**", "") for i in range(1, 13)]
+    feats = [a[f"why{i}"].replace("**", "") for i in range(1, 13)] + [t["h_craft"] + t["colon"] + ", ".join(a[c["name"]] for c in CRAFTS.values())]
     kinds = "".join(f"""
     <figure class="{m}"><img src="{up}img/mode-{m}.webp" alt="{e(t['a_' + m])}" width="800" height="600" loading="lazy">
       <figcaption><h3>{a['mosaic' + m.title()]}</h3><p>{a['mode' + m.title()]}</p></figcaption></figure>""" for m in ["photo", "stone", "word"])
@@ -115,6 +124,10 @@ def landing(l, t, a):
     styles = "".join(f"""
     <figure><img src="{up}img/{s}{"" if s == "klimt" else "-s"}.webp" alt="{e(t['a_style'].format(s=a['style_' + s]))}" width="420" height="560" loading="lazy">
       <figcaption><h3>{split(a['d_' + s])[0]}</h3><p>{split(a['d_' + s])[1]}</p></figcaption></figure>""" for s in STYLES)
+    made = "".join(f"""
+    <figure><img src="{up}img/craft-{i}.webp" alt="{e(t['a_' + k])}" width="800" height="600" loading="lazy"><figcaption><h3>{t['c_' + k]}</h3></figcaption></figure>""" for k, i in [("beads", "beads"), ("plan", "beads-plan"), ("stitch", "stitch")])
+    kits = "".join(f"<div><dt>{a[c['name']]}</dt><dd>{a['craftLevel']}{t['colon']}{level(a, c)}</dd></div>" for c in CRAFTS.values())
+    topics = "".join(f'<li><a href="{APP}{u}">{n}</a></li>' for n, u in t["topics"])
     faq = "\n".join(f"  <details><summary>{e(q)}</summary><p>{e(x)}</p></details>" for q, x in t["faq"])
     body = f"""<section class="hero">
   <div class="say">
@@ -151,6 +164,16 @@ def landing(l, t, a):
   <p>{t['p_styles']}</p>
   <div class="seven">{styles}
   </div>
+</section>
+<section class="craft">
+  <h2>{t['h_craft']}</h2>
+  <p>{t['p_craft']}</p>
+  <div class="made">{made}
+  </div>
+  <dl class="kits">{kits}</dl>
+  <p><a href="guide/#craft">{t['more_craft']}</a></p>
+  <h3>{t['h_topics']}</h3>
+  <ul class="topics">{topics}</ul>
 </section>
 <section class="priv">
   <h2>{t['h_priv']}</h2>
@@ -198,6 +221,7 @@ def guide(l, t, a):
     li = lambda *k: "<ol>" + "".join(f"<li>{rich(a[x])}</li>" for x in k) + "</ol>"
     sets = [("cols", "dCols"), ("mix", "dMix"), ("focus", "dFocus"), ("repeats", "dRepeats"), ("bright", "dBright"), ("through", "dThrough"), ("tilt", "dTilt")]
     steps = [split(a[f"how{i}"]) for i in range(1, 5)]
+    kits = "".join(f"<h3>{a[c['name']]}</h3><p>{a['craftLevel']}{t['colon']}{level(a, c)}<br>{a['craftNeed']}{t['colon']}{a['need_' + k]}</p>{li(*(f'step_{s}' for s in [*c['steps'], 'done']))}<p>{a['tip_' + k]}</p>" for k, c in CRAFTS.items())
     body = f"""<article class="guide">
   <h1>{t['g_h1']}</h1>
   <p class="lede">{t['g_lede']}</p>
@@ -221,6 +245,12 @@ def guide(l, t, a):
     <tbody>{''.join(f'<tr><th scope=row>{x}</th><td>{y}</td></tr>' for x, y in t['files'])}</tbody>
   </table></div>
   <p>{a['sheetsHint']}</p>
+  <h2 id="craft">{a['craft']}</h2>
+  <p>{a['dCraft']}</p>
+  {kits}
+  <p>{a['craftRough']}</p>
+  <h3>{a['planTitle']}</h3>
+  <p>{a['planHint']}</p>
   <h2>{a['hArchive']}</h2>
   <p>{t['g_archive_p']}</p>
   <h3>{a['google']}</h3>
@@ -252,6 +282,7 @@ def sitemap():
 
 
 if __name__ == "__main__":
+    CRAFTS = crafts()
     assert all(L[l].keys() == L["en"].keys() and len(L[l]["faq"]) == len(L["en"]["faq"]) for l in L), "a language misses a text"
     for l, t in L.items():
         a = app_texts(l)
